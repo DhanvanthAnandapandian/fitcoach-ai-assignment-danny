@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitCoach AI - Personalized Fitness Analysis</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        .vibrant-card {
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .vibrant-button {
+            transition: all 0.3s ease;
+        }
+        .vibrant-button:hover {
+            box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.5), 0 2px 4px -2px rgba(139, 92, 246, 0.5);
+            transform: translateY(-1px);
+        }
+        /* Custom scrollbar for textarea */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background-color: #374151;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 flex items-center justify-center">
+
+    <main class="w-full max-w-4xl">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800">FitCoach AI</h1>
+            <p class="text-gray-500 mt-2 text-xl font-medium">Your Personalized Fitness Analyzer</p>
+        </header>
+
+        <div class="vibrant-card p-6 md:p-8 rounded-2xl grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Input Form -->
+            <section class="lg:border-r lg:border-gray-700 lg:pr-8">
+                <h2 class="text-2xl font-bold mb-6 text-indigo-400">Your Profile & Workout</h2>
+                <form id="fitnessForm" class="space-y-4">
+                    <!-- Row 1: Age & Sex -->
+                    <div class="flex space-x-4">
+                        <div class="w-1/2">
+                            <label for="age" class="block text-sm font-medium mb-1">Age (Years)</label>
+                            <input type="number" id="age" min="10" max="100" required
+                                class="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div class="w-1/2">
+                            <label for="sex" class="block text-sm font-medium mb-1">Sex</label>
+                            <select id="sex" required
+                                class="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Height & Weight -->
+                    <div class="flex space-x-4">
+                        <div class="w-1/2">
+                            <label for="height" class="block text-sm font-medium mb-1">Height (cm)</label>
+                            <input type="number" id="height" min="50" max="250" required
+                                class="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div class="w-1/2">
+                            <label for="weight" class="block text-sm font-medium mb-1">Weight (kg)</label>
+                            <input type="number" id="weight" min="20" max="200" required
+                                class="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Workout Type & Duration -->
+                    <div class="flex space-x-4">
+                        <div class="w-1/2">
+                            <label for="workoutType" class="block text-sm font-medium mb-1">Workout Type</label>
+                            <select id="workoutType"
+                                class="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="Swimming">Swimming</option>
+                                <option value="Running">Running</option>
+                                <option value="Gym">Gym/Weightlifting</option>
+                                <option value="Cycling">Cycling</option>
+                                <option value="Other/Custom" selected>Custom Detailed Routine</option>
+                            </select>
+                        </div>
+                        <div class="w-1/2">
+                            <label for="duration" class="block text-sm font-medium mb-1">Duration (Mins)</label>
+                            <input type="number" id="duration" min="1" max="360" required
+                                class="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Custom Workout Details -->
+                    <div>
+                        <label for="customWorkout" class="block text-sm font-medium mb-1">Detailed Workout Routine (Optional)</label>
+                        <textarea id="customWorkout" rows="6"
+                            class="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-indigo-500 focus:border-indigo-500 resize-none">Warm Up :
+600m fins swim
+400 w/fin Arrow/hesitation drill w/St arms
+4x100 w/board kick 50 fast+50 mod
+8x25 @30 skulling
+4x100 ( des to faster )
+
+Set:
+2x50,100,200,100,50
+
+400m kick drill
+
+Waterpolo:
+4x25m head up kick
+4x25m head up swim
+4x25m fly arm with breaststroke kick
+4x25m sprint ( freestyle)
+4x25m underwater dolphin kick
+
+Set 2:
+5 mins ball passing
+10mins shooting ( cycling effect )
+8x25m ball dribbling
+4x25m ( 10m eggbeater with double hand raise ,10m head-up swim 5m easy )
+
+200m eggbeater kick with ball
+Cool down :
+200m easy swim</textarea>
+                        <p class="text-xs text-gray-400 mt-1">Provide specific details for accurate analysis. Default is your complex swimming routine.</p>
+                    </div>
+
+                    <button type="submit" id="analyzeButton"
+                        class="vibrant-button w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-bold text-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-800 flex items-center justify-center disabled:opacity-50"
+                        disabled>
+                        <span id="buttonText">Analyze Fitness Needs</span>
+                        <svg id="loadingSpinner" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Analysis Output -->
+            <section class="lg:pl-8">
+                <h2 class="text-2xl font-bold mb-6 text-indigo-400">FitCoach AI Analysis</h2>
+
+                <div id="results" class="space-y-6">
+                    <!-- Key Metrics -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                        <div class="p-4 bg-gray-800 rounded-xl shadow-lg">
+                            <p class="text-sm font-medium text-gray-400">Daily Calories</p>
+                            <p id="calorieNeeds" class="text-xl font-extrabold text-green-400 mt-1">---</p>
+                        </div>
+                        <div class="p-4 bg-gray-800 rounded-xl shadow-lg">
+                            <p class="text-sm font-medium text-gray-400">Water Intake</p>
+                            <p id="waterIntake" class="text-xl font-extrabold text-blue-400 mt-1">---</p>
+                        </div>
+                        <div class="p-4 bg-gray-800 rounded-xl shadow-lg">
+                            <p class="text-sm font-medium text-gray-400">Rest Rec.</p>
+                            <p id="restRecommendation" class="text-xl font-extrabold text-red-400 mt-1">---</p>
+                        </div>
+                    </div>
+
+                    <!-- Full Analysis -->
+                    <div class="bg-gray-800 p-4 rounded-xl shadow-lg">
+                        <h3 class="text-lg font-semibold mb-2 text-indigo-300">Detailed Analysis:</h3>
+                        <p id="analysisSummary" class="text-gray-300 text-sm italic">
+                            Enter your details and click 'Analyze Fitness Needs' to receive a personalized report from FitCoach AI, taking into account your specific workout routine.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="hidden mt-4 p-4 bg-red-900 border border-red-700 rounded-xl text-red-300 text-sm">
+                    An error occurred during analysis. Please try again.
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Set the API key to an empty string for the Canvas environment
+        const apiKey = "AIzaSyB4ymmqqQMAQkbudlAwmE_8JO4UizQ4IRw";
+        const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent";
+
+        // DOM elements
+        const form = document.getElementById('fitnessForm');
+        const analyzeButton = document.getElementById('analyzeButton');
+        const buttonText = document.getElementById('buttonText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const calorieNeedsEl = document.getElementById('calorieNeeds');
+        const waterIntakeEl = document.getElementById('waterIntake');
+        const restRecommendationEl = document.getElementById('restRecommendation');
+        const analysisSummaryEl = document.getElementById('analysisSummary');
+        const errorMessageEl = document.getElementById('errorMessage');
+
+        // Initial setup to enable/disable button based on form validity
+        function checkFormValidity() {
+            analyzeButton.disabled = !form.checkValidity();
+        }
+
+        form.addEventListener('input', checkFormValidity);
+        // Initial check
+        checkFormValidity();
+
+
+        /**
+         * Converts base64 to ArrayBuffer (for internal use, though not strictly needed here, 
+         * good practice for API handling if images/audio were involved).
+         * Here it mainly serves as a placeholder for robustness.
+         */
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Exponential Backoff for API Retries
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429 && i < maxRetries - 1) {
+                        // Rate limit exceeded, wait and retry
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        console.warn(`Rate limit exceeded. Retrying in ${delay / 1000}s...`);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response;
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        console.error("API call failed after multiple retries:", error);
+                        throw error;
+                    }
+                    // For network errors or other non-429 errors, wait and retry
+                    const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                    console.warn(`Fetch error. Retrying in ${delay / 1000}s...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+            throw new Error("API call failed permanently.");
+        }
+
+
+        // Function to handle the analysis request
+        async function calculateAnalysis(event) {
+            event.preventDefault();
+            errorMessageEl.classList.add('hidden');
+            analyzeButton.disabled = true;
+            buttonText.textContent = 'Analyzing...';
+            loadingSpinner.classList.remove('hidden');
+
+            try {
+                // 1. Gather Input Data
+                const age = document.getElementById('age').value;
+                const height = document.getElementById('height').value;
+                const weight = document.getElementById('weight').value;
+                const sex = document.getElementById('sex').value;
+                const workoutType = document.getElementById('workoutType').value;
+                const duration = document.getElementById('duration').value;
+                const customWorkout = document.getElementById('customWorkout').value.trim();
+
+                const userQuery = `Analyze the following user profile and workout activity. Provide the fitness recommendations in JSON format.
+- Age: ${age} years
+- Height: ${height} cm
+- Weight: ${weight} kg
+- Sex: ${sex}
+- Workout Duration: ${duration} minutes
+- General Workout Type: ${workoutType}
+- Detailed Workout Routine: ${customWorkout || 'No custom routine provided. Use the general type and duration.'}
+Use standard fitness formulas (e.g., Mifflin-St Jeor for BMR, adjusted for activity) to estimate base needs, then incorporate the detailed workout intensity and duration for the final daily requirements.`;
+
+                // 2. Define the JSON Schema for Structured Output
+                const responseSchema = {
+                    type: "OBJECT",
+                    properties: {
+                        "calorieNeeds": { "type": "STRING", "description": "The estimated total daily calorie needs (maintenance/surplus) in kcal, including burn from the workout." },
+                        "waterIntake": { "type": "STRING", "description": "The recommended total daily water intake (including workout compensation) in Liters or fluid ounces." },
+                        "restRecommendation": { "type": "STRING", "description": "The recommendation for physical rest (e.g., hours of sleep, type of active recovery)." },
+                        "analysisSummary": { "type": "STRING", "description": "A conversational and detailed summary of the fitness analysis based on all inputs and the workout description, acting as a personal AI coach." }
+                    },
+                    required: ["calorieNeeds", "waterIntake", "restRecommendation", "analysisSummary"]
+                };
+
+                // 3. Define the System Instruction
+                const systemPrompt = "You are 'FitCoach AI', a friendly, expert human fitness and sports analyst. Your task is to provide a comprehensive analysis of the user's daily fitness needs based on their personal data and specific workout routine. You MUST calculate: Daily Calorie Needs (including the estimated workout burn), Total Daily Water Intake, and Rest/Recovery Recommendations. Your response MUST strictly follow the provided JSON schema. Ensure the analysis summary is encouraging and scientifically sound.";
+
+                // 4. Construct the API Payload
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: responseSchema
+                    },
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+
+                // 5. Make the API Call with Retry Logic
+                const response = await fetchWithRetry(apiUrl + `?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const jsonString = candidate.content.parts[0].text;
+                    const parsedData = JSON.parse(jsonString);
+
+                    // 6. Update UI with Results
+                    calorieNeedsEl.textContent = parsedData.calorieNeeds || 'N/A';
+                    waterIntakeEl.textContent = parsedData.waterIntake || 'N/A';
+                    restRecommendationEl.textContent = parsedData.restRecommendation || 'N/A';
+                    analysisSummaryEl.textContent = parsedData.analysisSummary || 'AI analysis successful, but summary is missing.';
+
+                } else {
+                    console.error("API response content missing or malformed:", result);
+                    errorMessageEl.textContent = "Analysis failed: Could not get valid data from AI. Check the console for details.";
+                    errorMessageEl.classList.remove('hidden');
+                }
+
+            } catch (error) {
+                console.error("Analysis Request Failed:", error);
+                errorMessageEl.textContent = `Analysis failed due to a server or network error. ${error.message}`;
+                errorMessageEl.classList.remove('hidden');
+
+                // Clear previous results on failure
+                calorieNeedsEl.textContent = '---';
+                waterIntakeEl.textContent = '---';
+                restRecommendationEl.textContent = '---';
+                analysisSummaryEl.textContent = 'An error occurred during analysis. Please try again.';
+
+            } finally {
+                // 7. Reset button state
+                loadingSpinner.classList.add('hidden');
+                buttonText.textContent = 'Analyze Fitness Needs';
+                checkFormValidity(); // Re-enable if form is still valid
+            }
+        }
+
+        form.addEventListener('submit', calculateAnalysis);
+    </script>
+</body>
+</html>
